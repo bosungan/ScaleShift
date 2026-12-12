@@ -32,6 +32,17 @@ python eval/e2e_throughput.py
 - Options: `--model`, `--arms` (ScaleShift, vLLM's own NVFP4 path, FP8, BF16; the first two by default), `--num-prompts`
 - Output: output tokens/s and makespan per arm, saved as JSON with a summary.txt in `e2e_throughput/`
 
+## accuracy_eval.py
+
+```bash
+python eval/accuracy_eval.py
+```
+
+- Runs the paper's accuracy table with NeMo-Skills' prompts and graders against `vllm serve`: MATH-500 ×10, AIME25 ×50, GPQA-Diamond ×10 and LiveCodeBench v5 ×10 (thinking on, up to 32,768 output tokens), and RULER's 13 tasks at 4K–64K (greedy, thinking off), on Qwen3-8B, DeepSeek-R1-Distill-Llama-8B and Qwen3-30B-A3B-FP8
+- Options: `--models`, `--arms` (ScaleShift, vLLM's own NVFP4 path, FP8, BF16; the first two by default), `--benchmarks`; `--runs`, `--max-samples` and `--max-tokens` for a quick check; `--dry-run` prints every command
+- Output: pass@1 with its standard error across runs and each RULER length's 13-task mean, per model and arm, saved as JSON with a summary.txt laid out as the paper's accuracy table in `accuracy/`; each model and arm takes 3–6 hours on a B200 (BF16 the longest), so the default run takes about a day
+- Setup: NeMo-Skills runs in its own venv, `python3.12 -m venv .venv-nemo-skills && .venv-nemo-skills/bin/pip install --no-deps -r eval/accuracy/requirements.txt`; GPQA-Diamond is gated on Hugging Face (accept its terms and log in), RULER needs git-lfs and wget, and LiveCodeBench runs the generated programs on this machine
+
 ## Notes
 
 - The paper's numbers were measured on a B200 with the SM clock locked: `sudo nvidia-smi -lgc 1965`
