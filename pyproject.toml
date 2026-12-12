@@ -1,0 +1,4 @@
+[build-system]
+# torch is not listed: build against the one you installed (pip install . --no-build-isolation)
+requires = ["setuptools>=64", "wheel", "ninja"]
+build-backend = "setuptools.build_meta"

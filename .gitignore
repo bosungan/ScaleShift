@@ -1,0 +1,9 @@
+__pycache__/
+build/
+*.egg-info/
+python/scaleshift/_*.so
+!requirements.txt
+# README's install venv and the e2e scripts' default --out directories
+.venv/
+e2e_latency/
+e2e_throughput/

@@ -1,0 +1,13 @@
+# The paper's environment, frozen: vLLM 0.31.0 (which pins torch 2.13 for CUDA 13.0) and FlashInfer 0.7.0.post1, for the
+# build, the kernel eval and the vLLM runs alike. Install it into a fresh venv before building (README, Install):
+#   pip install -r requirements.txt && CUDA_HOME=/usr/local/cuda pip install . --no-build-isolation
+--extra-index-url https://flashinfer.ai/whl/
+--extra-index-url https://flashinfer.ai/whl/cu130
+vllm[bench]==0.31.0
+flashinfer-python==0.7.0.post1
+flashinfer-cubin==0.7.0.post1
+flashinfer-jit-cache==0.7.0.post1
+nvidia-ml-py
+ninja
+setuptools
+wheel
