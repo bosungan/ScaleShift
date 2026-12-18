@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.20134"><img src="https://img.shields.io/badge/arXiv-2612.20134-b31b1b.svg" alt="arXiv"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/GPU-B200%20%7C%20B300-76B900.svg" alt="GPU: B200 | B300">
   <img src="https://img.shields.io/badge/CUDA-13.0%2B-76B900.svg" alt="CUDA 13.0+">
@@ -102,4 +103,11 @@ Full evaluation results are in the paper. To run the kernel and end-to-end evalu
 
 ## Citation
 
-[TODO] arXiv link
+```bibtex
+@article{an2026scaleshift,
+  title   = {ScaleShift: Shifting Block Scales to Accelerate Decode Attention on NVFP4 KV Caches},
+  author  = {An, Bosung and Son, Donghwee and Kim, Jae-Joon},
+  journal = {arXiv preprint arXiv:2612.20134},
+  year    = {2026}
+}
+```
